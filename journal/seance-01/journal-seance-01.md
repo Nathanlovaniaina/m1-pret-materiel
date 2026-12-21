@@ -43,7 +43,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse :meta viewport permet l'adaptation de l'affichage sur ecran mobile (ex. : evite que les textes soient illisibles sur mobile),utiliser thead et tbody permet de faciliter au navigateur l'affichage et la lecture du tableau.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
