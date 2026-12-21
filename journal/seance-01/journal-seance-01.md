@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU003241|
 | **Nom et prénom** | ANDRIAMAROZAKA Lovaniaina Nathanael|
-| **Date** |22/12/2026 |
+| **Date** |21/12/2026 |
 | **Durée réelle** | 1 h 29 |
 | **Dépôt public** | https://github.com/Nathanlovaniaina/m1-pret-materiel|
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
@@ -36,8 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 |15:40 | 2 | Integration de Boostrap dans les pages html | | |
 |15:44| 3 | Mise en page de liste.html| | |
 |15:56 | 4 | Mise en page de formulaire.html| | |
-| | 5 | | | |
-| | 6 | | | |
+
 
 ### Questions posées par le TP
 
@@ -57,17 +56,7 @@ Une ligne par étape, remplie pendant le travail.
 
 ## 3. Journal IA
 
-Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
-
-### Échange n° 1
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+Aucun usage
 
 ---
 
@@ -128,10 +117,10 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** :La structuration HTML sémantique
+- **Une notion encore floue** :Tailwind
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 0%
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
