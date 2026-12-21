@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |15:28 | 1 | Completion des squelettes des pages liste.html et formulaire.html| | |
-| | 2 | | | |
+| | 2 | Integration de Boostrap dans les pages html | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
