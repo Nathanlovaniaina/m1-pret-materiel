@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VP-001 · Vidéoprojecteur | Prêt de matériel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Prêt de matériel</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="page" href="liste.html">Équipements</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="formulaire.html">Nouveau prêt</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="mb-4">
+                    <a href="liste.html" class="btn btn-sm btn-outline-secondary">&larr; Retour à la liste</a>
+                </div>
+
+                <section class="card mb-5">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Détails de l'équipement</span>
+                        <span class="badge rounded-pill text-bg-success">Disponible</span>
+                    </div>
+                    <div class="card-body">
+                        <h1 class="h5 card-title">VP-001 · Vidéoprojecteur</h1>
+                        <p class="card-text text-muted">Salle B12 · acheté en 2023</p>
+                        <a href="formulaire.html" class="btn btn-primary">Emprunter cet équipement</a>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="h4 mb-3">Historique des prêts</h2>
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th scope="col">Emprunteur</th>
+                                <th scope="col">Période</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rakoto</td>
+                                <td>12/11 &rarr; 14/11</td>
+                            </tr>
+                            <tr>
+                                <td>Rasoa</td>
+                                <td>03/11 &rarr; 05/11</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="container text-center border-top py-4 mt-5">
+        <p class="mb-0 small">© 2026 ITUniversity</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
