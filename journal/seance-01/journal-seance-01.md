@@ -8,7 +8,7 @@
 | **Durée réelle** | 1 h 29 |
 | **Dépôt public** | https://github.com/Nathanlovaniaina/m1-pret-materiel|
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | implementation de la reconfiguration des class bootstrap  |
+| **Dernier commit** | refactorisation journal seance 01 |
 
 ---
 
