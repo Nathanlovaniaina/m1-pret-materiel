@@ -6,7 +6,7 @@
 | **Nom et prénom** | ANDRIAMAROZAKA Lovaniaina Nathanael|
 | **Date** |22/12/2026 |
 | **Durée réelle** | |
-| **Dépôt public** | |
+| **Dépôt public** | https://github.com/Nathanlovaniaina/m1-pret-materiel|
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
 
@@ -33,9 +33,9 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |15:28 | 1 | Completion des squelettes des pages liste.html et formulaire.html| | |
-| | 2 | Integration de Boostrap dans les pages html | | |
-| | 3 | | | |
-| | 4 | | | |
+|15:40 | 2 | Integration de Boostrap dans les pages html | | |
+|15:44| 3 | Mise en page de liste.html| | |
+|15:56 | 4 | Mise en page de formulaire.html| | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -47,11 +47,11 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse :l'id est l'identification unique dans la page mais name est le nom de la valeur saisie dans le formulaire, c;est le name qui est utiliser sur PHP
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse :la navigation se replie en menu burger en dessous de 992px, la classe qui commande ca est navbar-expand
 
 ---
 
@@ -87,7 +87,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Le style des templates ne s'applique pas| Oubli des class | Ajoute des class dans la documentation | Bien lire la documentation avant de coder |
+|This document has heading elements but none of them has a computed heading level of 1.|Aucun h1 n'est present alors que h2 est utiliser|remplacer le h2 par h1 ou ajouter un h1 avant|Definir le squelette du html et verifier|
 
 ---
 
