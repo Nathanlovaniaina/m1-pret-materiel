@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 16:56| 1 | Completion de schema.sql, inc/db.php et init.php, test de init.php| | |
 | 17:10| 2 | Remplacement du tableau statique de liste.php en utilisant PDO| | |
 | 17:31| 3 | Implémentation de formulaire.php| | |
-| | 4 | | | |
+| 18:50| 4 | Implementation page detail.php| | |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |

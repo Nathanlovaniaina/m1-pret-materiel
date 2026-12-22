@@ -78,7 +78,7 @@ if (empty($errors)) {
 
         $pdo->commit();
 
-        header('Location: liste.php');
+        header('Location: detail.php?id=' . $id_equipement);
         exit;
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) {
@@ -118,9 +118,9 @@ if (empty($errors)) {
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
-                        <li class="nav-item"><a class="nav-link" aria-current="page" href="liste.html">Équipements</a>
+                        <li class="nav-item"><a class="nav-link" aria-current="page" href="liste.php">Équipements</a>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="formulaire.html">Nouveau prêt</a></li>
+                        <li class="nav-item"><a class="nav-link" href="formulaire.php">Nouveau prêt</a></li>
                     </ul>
                 </div>
             </div>
