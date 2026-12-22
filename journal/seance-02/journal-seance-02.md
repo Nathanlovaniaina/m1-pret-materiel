@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 16:56| 1 | Completion de schema.sql, inc/db.php et init.php, test de init.php| | |
 | 17:10| 2 | Remplacement du tableau statique de liste.php en utilisant PDO| | |
-| | 3 | Implémentation de formulaire.php| | |
+| 17:31| 3 | Implémentation de formulaire.php| | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -43,15 +43,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : La premiere fois il creer les tables et insert les donnees mais la deuxieme fois init.php efface d'abord les tableaux existant, PDO::ERRMODE_EXCEPTION fait lever une exception SQL si il y a une erreur, .sqlite n'est pas versionner car c'est une base local et elle peut creer des conflits sur github et peut aussi avoir une risque de fuite de donnee.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : il n'y a pas de difference c'est un raccourci de synthaxe.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : en actualisant la page refait l'insertion des donnees, la redirection permet d'eviter ca
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | tout les erreur s'affiche dans une alerte rouge | Oui |
+| E-mail invalide | le navigateur bloque l'envoi avec le champ email | Oui |
+| Retour antérieur à la sortie | message d'erreur qui dit que la date de retour ne peut pas etre avant la sortie | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | le pret est ajouter dans la base et l'equipement passe a Prêté puis ca redirige vers liste.php | Oui |
+| Actualisation (F5) après enregistrement | ca recharge liste.php sans refaire l'insertion | Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | message d'erreur equipement introuvable ou indisponible | Oui |
 
 ---
 
@@ -102,23 +102,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 1 / niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : scripte remplit
+- **Prompt envoyé** :donne moi un resumer complet de comment se connecter a une base de donnee via PDO jusqu'a inserer et recuperer des donnes sachant que je maitrise spring boot. Donne moi a quoi sert chaque parametre pour chaque fonction et configuration.
+- **Réponse retenue** (résumé) : tableau de comparaison avec Spring Boot et les transactions
+- **Réponse rejetée ou modifiée**, avec la raison : exemple utilisait PostgreSQL, le TP utilise sqlite
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :à faire avec php init.php, data/pret.sqlite, git status et la lecture de la page liste.php dans le navigateur
+- **Apprentissage** (une phrase, avec vos mots) :PDO envoie des requêtes préparées pour lire et écrire en base
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** :Partie 3 (formulaire POST et redirection), niveau 2 (semi-guidé)
+- **Essai seul avant le prompt** : utilisation du pdo pour faire l'insertion et l'update
+- **Prompt envoyé** : donne moi un exemple de code pour une formulaire post avec php
+- **Réponse retenue** :le principe Post / Redirect / Get avec $_SERVER['REQUEST_METHOD'] === 'POST', $_POST['']
+- **Réponse rejetée ou modifiée** : l'exemple ajoutait un jeton
+- **Vérification effectuée** : à faire dans le navigateur
+- **Apprentissage** : la récupération des données envoyées en POST et GET
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -130,7 +130,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `PHP Parse error: Unclosed '{' on line 21 in formulaire.php` | j'avais oublier de fermer l'accolade du if ($_SERVER['REQUEST_METHOD'] === 'POST') | rajouter l'accolade fermante `}` avant `?>` | bien verifier les accolade quand on modifie un bloc  |
 
 ---
 
@@ -147,11 +147,11 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET met les donnees dans l'URL  POST envoie les donnees dans le corps de la requete .
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> eviter les injections SQL.
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
@@ -159,15 +159,15 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Pour eviter que l'utilisateur renvoie le formulaire et refasse l'insertion en base si il appuie sur F5 (actualiser).
 
 **5. Différence entre `include` et `require`**
 
-> 
+> Si le fichier n'est pas trouve, `include` affiche juste un warning et continue le script, alors que `require` retourn  une erreur .
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> Il y a beaucoup de code duplique entre les pages (le header, le footer, la connexion) et le PHP est melange avec le HTML dans le meme fichier.
 
 ---
 
@@ -187,19 +187,19 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | x |
+| Connexion et requêtes avec PDO | ☐ | x | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☐ | x | ☐ |
+| Traitement d'un formulaire POST | ☐ | x | ☐ | ☐ |
+| Échappement et failles XSS | x | ☐ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
 - [ ] Captures dans `journal/seance-02/captures/`
 - [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
 - [ ] Tag `seance-02` créé et poussé
