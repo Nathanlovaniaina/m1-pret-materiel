@@ -34,9 +34,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 16:56| 1 | Completion de schema.sql, inc/db.php et init.php, test de init.php| | |
 | 17:10| 2 | Remplacement du tableau statique de liste.php en utilisant PDO| | |
 | 17:31| 3 | Implémentation de formulaire.php| | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| 18:50| 4 | Implementation page detail.php| | |
+| 19:04 | 5 | Implementation de header.php et footer.php| | |
+| 19:19| 6 | | | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -55,11 +55,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : Il y avait environ 38 lignes identiques par page, include met juste un avertissement si le fichier includer n'existe pas mais require retourne une erreur dans le meme cas. Partager des variables avec include/require est fragile car les autres fichier peuvent les écraser.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non elle ne suffit pas, L'échappement HTML et la requête préparée ne sont interchangeables car l'autre gerer la partie base de donnee et l'autre la partie navigateur.
+
 
 ---
 
@@ -80,9 +81,16 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+- **Requête avec concaténation** (copiez la ligne de code) : `$pdo->query("SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%'")`
+- **Recherche normale** (valeur saisie et résultat) : `Vidéo` affiche uniquement `VP-001 · Vidéoprojecteur`.
+- **Recherche `' OR '1'='1`** : requête obtenue : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%'`, résultat affiché : tout les equipements s'affichent car `'1'='1'` est toujours vrai.
+- **Correction avec requête préparée et résultat** : avec `prepare('SELECT * FROM equipements WHERE designation LIKE ?')`, la recherche `' OR '1'='1` ne retourne aucun resultat car la chaine est traitee comme un texte normal.
+
+### Expérience B : faille XSS
+
+- **Comportement observé sans échappement** : quand on ouvre `detail.php`, une boite d'alerte JavaScript `XSS` s'affiche dans le navigateur.
+- **Explication** : comme `htmlspecialchars` n'est pas utiliser, le navigateur interprete `<script>alert('XSS')</script>` comme du vrai code JavaScript au lieu de l'afficher comme du texte.
+- **Résultat après remise de l'échappement** : le texte `<script>alert('XSS')</script>` s'affiche normalement dans le tableau sans executer de script.
 - **Correction appliquée** (copiez la ligne de code) :
 - **Résultat après correction** :
 
