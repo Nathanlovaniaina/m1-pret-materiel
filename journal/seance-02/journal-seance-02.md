@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 17:31| 3 | Implémentation de formulaire.php| | |
 | 18:50| 4 | Implementation page detail.php| | |
 | 19:04 | 5 | Implementation de header.php et footer.php| | |
-| | 6 | | | |
+| 19:19| 6 | | | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -59,7 +59,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non elle ne suffit pas, L'échappement HTML et la requête préparée ne sont interchangeables car l'autre gerer la partie base de donnee et l'autre la partie navigateur.
+
 
 ---
 
@@ -80,9 +81,16 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+- **Requête avec concaténation** (copiez la ligne de code) : `$pdo->query("SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%'")`
+- **Recherche normale** (valeur saisie et résultat) : `Vidéo` affiche uniquement `VP-001 · Vidéoprojecteur`.
+- **Recherche `' OR '1'='1`** : requête obtenue : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%'`, résultat affiché : tout les equipements s'affichent car `'1'='1'` est toujours vrai.
+- **Correction avec requête préparée et résultat** : avec `prepare('SELECT * FROM equipements WHERE designation LIKE ?')`, la recherche `' OR '1'='1` ne retourne aucun resultat car la chaine est traitee comme un texte normal.
+
+### Expérience B : faille XSS
+
+- **Comportement observé sans échappement** : quand on ouvre `detail.php`, une boite d'alerte JavaScript `XSS` s'affiche dans le navigateur.
+- **Explication** : comme `htmlspecialchars` n'est pas utiliser, le navigateur interprete `<script>alert('XSS')</script>` comme du vrai code JavaScript au lieu de l'afficher comme du texte.
+- **Résultat après remise de l'échappement** : le texte `<script>alert('XSS')</script>` s'affiche normalement dans le tableau sans executer de script.
 - **Correction appliquée** (copiez la ligne de code) :
 - **Résultat après correction** :
 
