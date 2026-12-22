@@ -2,21 +2,21 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$q = trim($_GET['q'] ?? '');
-if ($q !== '') {
-    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');
-    $stmt->execute(['%' . $q . '%']);
-    $equipements = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} else {
-    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll(PDO::FETCH_ASSOC);
-}
-// $equipements= [];
 $etat_color = [
     'Disponible' => 'text-bg-success',
     'Prêté' => 'text-bg-warning',
     'En panne' => 'text-bg-danger'
-]
-    ;
+];
+
+$q = trim($_GET['q'] ?? '');
+
+if ($q !== '') {
+    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? OR etat LIKE ? ORDER BY reference');
+    $stmt->execute(['%' . $q . '%', '%' . $q . '%']);
+    $equipements = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} else {
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll(PDO::FETCH_ASSOC);
+}
 $pageTitle = 'Équipements | Prêt de matériel';
 $activePage = 'equipements';
 require __DIR__ . '/inc/header.php';
@@ -26,7 +26,7 @@ require __DIR__ . '/inc/header.php';
         <h1>Équipements</h1>
         <form method="get" action="liste.php" class="row g-2 mb-4">
             <div class="col-auto">
-                <input type="text" name="q" class="form-control" placeholder="Rechercher une désignation..." value="<?= e($q) ?>">
+                <input type="text" name="q" class="form-control" placeholder="Rechercher (désignation ou état)..." value="<?= e($q) ?>">
             </div>
             <div class="col-auto">
                 <button type="submit" class="btn btn-outline-primary">Rechercher</button>
