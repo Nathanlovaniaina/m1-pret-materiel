@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/Nathanlovaniaina/m1-pret-materiel.git|
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** |implementation du formulaire et remplissage doc|
 | **Système et version de PHP** |Windows 11 - PHP 8.6.1 |
 
 ---
