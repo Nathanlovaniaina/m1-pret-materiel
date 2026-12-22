@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003241|
 | **Nom et prénom** | ANDRIAMAROZAKA Lovaniaina Nathanael|
 | **Date** | 22-12-2026|
-| **Durée réelle** | |
+| **Durée réelle** | 2 heures et 49 minutes.|
 | **Dépôt public** | https://github.com/Nathanlovaniaina/m1-pret-materiel.git|
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |implementation du formulaire et remplissage doc|
+| **Dernier commit** |amelioration de la recherche|
 | **Système et version de PHP** |Windows 11 - PHP 8.6.1 |
 
 ---
@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 17:31| 3 | Implémentation de formulaire.php| | |
 | 18:50| 4 | Implementation page detail.php| | |
 | 19:04 | 5 | Implementation de header.php et footer.php| | |
-| 19:19| 6 | | | |
+| 19:19| 6 | test injection sql et faille XSS| | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -93,14 +93,6 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 - **Résultat après remise de l'échappement** : le texte `<script>alert('XSS')</script>` s'affiche normalement dans le tableau sans executer de script.
 - **Correction appliquée** (copiez la ligne de code) :
 - **Résultat après correction** :
-
-### Expérience B : faille XSS
-
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
 
 ---
 
@@ -208,6 +200,6 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 - [x] `php init.php` recrée la base sans erreur
 - [x] Numéro ETU renseigné en tête de journal
 - [x] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] Tag `seance-02` créé et poussé
