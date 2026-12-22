@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 17:10| 2 | Remplacement du tableau statique de liste.php en utilisant PDO| | |
 | 17:31| 3 | Implémentation de formulaire.php| | |
 | 18:50| 4 | Implementation page detail.php| | |
-| | 5 | | | |
+| 19:04 | 5 | Implementation de header.php et footer.php| | |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : Il y avait environ 38 lignes identiques par page, include met juste un avertissement si le fichier includer n'existe pas mais require retourne une erreur dans le meme cas. Partager des variables avec include/require est fragile car les autres fichier peuvent les écraser.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
