@@ -36,7 +36,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 19:10| 2 | Completer src/routes.php| | |
 | 19:46| 3 | Migrer vers helpers.php, actions.php, layout.php et les vues| | |
 | 20:32| 4 | tester le routeur| | |
-| | 5 | | | |
+| 20:41| 5 | Mettre pret.sqlite dans public/ pour tester l'accès| | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -55,7 +55,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse : 
+> Réponse : Il faut toujours les placer en dehors du dossier `public/` (racine web) pour qu'ils ne puissent jamais etre lus ou telecharges directement depuis le navigateur.
+
 ---
 
 ## 3. Tests du routeur (partie 4)
@@ -76,10 +77,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : `http://localhost:8000/pret.sqlite` -> **200**, le navigateur telecharge directement le fichier de la base de donnees SQLite
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : **404** pour les trois adresses car elles sont en dehors de `public/`
+- **Explication du risque** : si la base de donnees ou les fichiers de config sont dans `public/`, n'importe qui peut les telecharger depuis le navigateur et recuperer toutes les donnees (emails, prets, mots de passe...)
+- **Règle d'architecture retenue** : ne mettre dans `public/` que le point d'entree (`index.php`) et les assets publics (`css/`, images), et garder `src/`, `templates/` et `data/` en dehors de `public/`
 
 ---
 
