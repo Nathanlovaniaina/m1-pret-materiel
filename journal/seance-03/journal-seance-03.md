@@ -35,7 +35,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 18:52| 1 | créer les dossiers, tester public/index.php| | |
 | 19:10| 2 | Completer src/routes.php| | |
 | 19:46| 3 | Migrer vers helpers.php, actions.php, layout.php et les vues| | |
-| | 4 | | | |
+| 20:32| 4 | tester le routeur| | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -62,15 +62,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200 | Oui |
+| `GET /equipements/` | 200 | Oui |
+| `GET /equipements/3?q=x` | 200 | Oui |
+| `GET /equipements/999` | 404 | Oui |
+| `GET /equipements/abc` | 404 | Oui |
+| `POST /equipements` | 405 | Oui |
+| `GET /prets/3/retour` | 405 | Oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | 302 (redirection vers `/equipements/{id}`) | Oui |
+| `GET /index.php` | 404 | Oui |
 
 ---
 
@@ -139,6 +139,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 |---|---|---|---|
 | `Uncaught Error: Call to undefined function erreur() in ...\src\router.php:24` (`GET /favicon.ico`) | la fonction `erreur()` n'etait pas encore definie dans `helpers.php` | definir la fonction `erreur(int $code, string $message)` dans `src/helpers.php` | verifier que toutes les fonctions appelees dans le routeur existent |
 | `Uncaught Error: Call to undefined function erreur() in ...\src\router.php:22` (`POST /equipements`) | la route `/equipements` n'accepte que `GET`, le routeur appelle `erreur(405, ...)` qui n'existait pas | definir `erreur()` dans `src/helpers.php` | tester aussi les cas d'erreur 404 et 405 des le debut |
+| `404 Page introuvable` sur `GET /equipements/` | dans `src/routes.php`, la route est definie sans slash final (`#^/equipements$#`), donc `/equipements/` ne correspondait pas | utiliser `rtrim(..., '/') ?: '/'` dans `public/index.php` pour enlever le `/` final tout en gardant `/` pour l'accueil | normaliser l'URL (enlever le `/` final) des l'entree dans `public/index.php` |
 
 ---
 

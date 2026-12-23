@@ -8,6 +8,6 @@ require __DIR__ . '/../src/actions.php';
 $routes = require __DIR__ . '/../src/routes.php';
 
 $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$chemin = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+$chemin = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/';
 
 repartir($methode, $chemin, $routes);
