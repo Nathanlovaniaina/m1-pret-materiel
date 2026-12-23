@@ -32,7 +32,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 18:52| 1 | créer les dossiers, tester public/index.php| | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -192,3 +192,14 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [ ] Captures dans `journal/seance-03/captures/`
 - [ ] Sources placées dans `seance-03/`, commits poussés
 - [ ] Tag `seance-03` créé et poussé
+
+
+## 1.1 Observer la requête
+
+Test (public/index.php) : affichage de REQUEST_METHOD, REQUEST_URI, parse_url(..., PHP_URL_PATH) et QUERY_STRING.
+
+Adresses visitées : /, /equipements, /equipements/3?q=cam, /n-importe-quoi.
+
+Ce qui change : URI (adresse complète), Chemin (sans ?q=cam) et Requête (q=cam si présent).
+
+Ce qui reste identique : Méthode (GET) et l'exécution unique via public/index.php.
