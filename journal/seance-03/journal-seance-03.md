@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003241|
 | **Nom et prénom** | ANDRIAMAROZAKA Lovaniaina Nathanael|
 | **Date** | 23-12-2026|
-| **Durée réelle** | |
+| **Durée réelle** | 2 heures et 16 minutes |
 | **Dépôt public** |https://github.com/Nathanlovaniaina/m1-pret-materiel.git  |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | Implementation de journal d'acces|
 | **Système et version de PHP** |Windows 11 - PHP 8.6.1 |
 ---
 
@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 19:46| 3 | Migrer vers helpers.php, actions.php, layout.php et les vues| | |
 | 20:32| 4 | tester le routeur| | |
 | 20:41| 5 | Mettre pret.sqlite dans public/ pour tester l'accès| | |
-| | 6 | | | |
+| 20:49| 6 | Implementation de journal d'acces| | |
 
 ### Questions posées par le TP
 
@@ -128,6 +128,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : relecture de `src/actions.php` et `templates/liste.php`, verification qu'aucun gabarit n'appelle `connecter()`
 - **Apprentissage (une phrase, avec vos mots)** : les actions font tout le travail avec la base de donnees et les gabarits ne font qu'afficher les variables recues
 
+### Échange n° 5
+
+- **Partie / niveau** : Partie 6 / Defi C (journal d'acces dans `data/acces.log`), niveau 3
+- **Essai seul avant le prompt (durée, résultat)** : 10 min, j'avais pense mettre `file_put_contents()` apres `repartir()`, mais les pages avec `exit` (redirections 302, erreurs 404/405) n'etaient pas enregistrees
+- **Prompt envoyé** : comment journaliser chaque requete (date, methode, chemin, code HTTP) dans `data/acces.log` depuis `public/index.php` meme quand une action fait `exit` ?
+- **Réponse retenue (résumé)** : utiliser `register_shutdown_function()` avant `repartir()` pour ecrire la ligne avec `http_response_code()` dans `RACINE . '/data/acces.log'`
+- **Réponse rejetée ou modifiée, avec la raison** : rien rejete, `LOCK_EX` ajoute pour eviter les ecritures simultanees
+- **Vérification effectuée (documentation, test, relecture du code)** : test de plusieurs routes (200, 302, 404, 405) et verification du contenu de `data/acces.log`
+- **Apprentissage (une phrase, avec vos mots)** : `register_shutdown_function()` s'execute toujours a la fin du script, meme apres un `exit`, ce qui permet de loguer le vrai code HTTP de toutes les requetes
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -146,10 +156,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : C (Journal d'acces)
+- **Démarche suivie** : ajout d'un `register_shutdown_function()` dans `public/index.php` avant `repartir()` pour ecrire la date, la methode HTTP, le chemin et `http_response_code()` dans `RACINE . '/data/acces.log'` avec `file_put_contents(..., FILE_APPEND | LOCK_EX)`
+- **Résultat** (captures dans `journal/seance-03/captures/`) : chaque requete (200, 302, 404, 405) ajoute bien une ligne `[YYYY-MM-DD HH:MM:SS] METHODE /chemin CODE` dans `data/acces.log`
+- **Limites constatées** : le fichier `data/acces.log` grossit a chaque requete sans rotation de logs, et il n'enregistre pas l'adresse IP ni le User-Agent du client
 
 ---
 
@@ -157,63 +167,63 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Le point d'entree unique recoit toutes les requete et le donne au routeur , elle evite la reconnexion a la base de donnee et d'utiliser un meme layout pour plusieur template. 
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Pour eviter le telechargement de fichier sensible comme la base de donnee precedement
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Elle contient l'url demander par la requete
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404: chemin non trouver , 405 : methode non autoriser
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> ob_start() permet que les balise HTML ne soit pas directement envoyer a la page ob_get_clean() prend le html et ferme le tampon
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> l'utilisation de fonction global peut donner des conflits de nom de fonction et pour le SQL la logique metier n'est pas separer des persistences.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : le controleur frontal (`public/index.php`) avec le routeur et la separation entre actions (SQL) et gabarits (HTML)
+- **Une notion encore floue** : les expressions regulieres avancees avec `preg_match`
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `src/helpers.php`, ligne 43 (`extract($donnees, EXTR_SKIP);`)
+- **Part du travail assistée par l'IA** (estimation en %) : 40 %
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 4** :
+  1. Il n'y a pas encore de gestion de session ni d'authentification (tout le monde peut enregistrer ou retourner un pret)
+  2. Les messages de succes ou d'erreur apres redirection (flash messages) ne sont pas geres
+  3. Le fichier `data/acces.log` grandit sans limite et n'a pas de rotation
+- **Question à poser en début de séance 4** : comment afficher un message de confirmation apres une redirection ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | x | ☐ | ☐ |
+| Écrire une expression régulière simple | ☐ | x | ☐ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | x | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | x | ☐ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | x | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
+- [x] Sources placées dans `seance-03/`, commits poussés
+- [x] Tag `seance-03` créé et poussé
 
 
 ## 1.1 Observer la requête
