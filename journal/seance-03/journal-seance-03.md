@@ -33,7 +33,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 18:52| 1 | créer les dossiers, tester public/index.php| | |
-| | 2 | | | |
+| 19:10| 2 | Completer src/routes.php| | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -90,23 +90,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 (routeur et expressions regulieres), niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 10 min, j'avais du mal avec la syntaxe `preg_match` et les delimiteurs `#...#`
+- **Prompt envoyé** : donne moi une documentation court sur comment utiliser regex sur php
+- **Réponse retenue (résumé)** : utilisation de `preg_match('#^/equipements/([0-9]+)$#', $chemin, $matches)` avec les delimiteurs et les groupes de capture
+- **Réponse rejetée ou modifiée, avec la raison** : les exemples avec `preg_replace` qui n'etaient pas utiles pour le routeur
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `src/routes.php` et `src/router.php`
+- **Apprentissage (une phrase, avec vos mots)** : `preg_match` permet de verifier si une URL correspond a un motif et de recuperer l'id en parametre
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 (gestion des erreurs 404 et 405 dans le routeur), niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 10 min, le routeur appelait `erreur()` sur `/favicon.ico` et `POST /equipements` mais ca faisait une erreur fatale car la fonction n'existait pas
+- **Prompt envoyé** : donne moi un exemple de code pour la fonction erreur() (envoyer le code HTTP et afficher le message)
+- **Réponse retenue (résumé)** : fonction `erreur(int $code, string $message)` dans `src/helpers.php` avec `http_response_code($code)`, `htmlspecialchars` et `exit`
+- **Réponse rejetée ou modifiée, avec la raison** : rien rejete, juste adapte la signature a `(int $code, string $message)`
+- **Vérification effectuée (documentation, test, relecture du code)** : test avec `php -S localhost:8000 -t public` sur `/favicon.ico` (404) et `POST /equipements` (405)
+- **Apprentissage (une phrase, avec vos mots)** : `http_response_code()` permet d'envoyer le bon code d'erreur HTTP avant d'afficher le message et d'arreter le script
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -118,7 +118,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `Uncaught Error: Call to undefined function erreur() in ...\src\router.php:24` (`GET /favicon.ico`) | la fonction `erreur()` n'etait pas encore definie dans `helpers.php` | definir la fonction `erreur(int $code, string $message)` dans `src/helpers.php` | verifier que toutes les fonctions appelees dans le routeur existent |
+| `Uncaught Error: Call to undefined function erreur() in ...\src\router.php:22` (`POST /equipements`) | la route `/equipements` n'accepte que `GET`, le routeur appelle `erreur(405, ...)` qui n'existait pas | definir `erreur()` dans `src/helpers.php` | tester aussi les cas d'erreur 404 et 405 des le debut |
 
 ---
 
