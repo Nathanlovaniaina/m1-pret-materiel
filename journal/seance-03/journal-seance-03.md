@@ -34,7 +34,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | 18:52| 1 | créer les dossiers, tester public/index.php| | |
 | 19:10| 2 | Completer src/routes.php| | |
-| | 3 | | | |
+| 19:46| 3 | Migrer vers helpers.php, actions.php, layout.php et les vues| | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -43,20 +43,19 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Avant `rtrim`, `/equipements/` gardait le `/` final et ne correspondait pas a la route `/equipements` (404). Apres `rtrim` (ou `trim`), les deux donnent le meme chemin. On met `public/` en racine du serveur pour que les fichiers sensibles (`src/`, `data/`, `templates/`) ne soient pas accessibles directement depuis le navigateur.
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : L'operateur `...` (splat) decompresse le tableau en arguments separes pour appeler la fonction. On distingue 404 (page introuvable) et 405 (adresse connue mais mauvaise methode HTTP, ex: POST au lieu de GET). Convertir en `int` permet de securiser et typer les parametres (comme `$id`) avant de les passer aux actions.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Un seul fichier PHP est accessible directement : `public/index.php`. Chaque ancienne page contenait le `<!DOCTYPE html>`, `<head>`, `<header>`, `<nav>` et `<footer>`, qu'on a maintenant ecrit une seule fois dans `templates/layout.php`.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
-
+> Réponse : 
 ---
 
 ## 3. Tests du routeur (partie 4)
@@ -107,6 +106,26 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : rien rejete, juste adapte la signature a `(int $code, string $message)`
 - **Vérification effectuée (documentation, test, relecture du code)** : test avec `php -S localhost:8000 -t public` sur `/favicon.ico` (404) et `POST /equipements` (405)
 - **Apprentissage (une phrase, avec vos mots)** : `http_response_code()` permet d'envoyer le bon code d'erreur HTTP avant d'afficher le message et d'arreter le script
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 3 (fonction `vue()` dans `src/helpers.php`), niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 15 min, je voulais mettre le HTML d'un template dans une variable `$contenu` pour l'afficher dans `layout.php` mais je ne savais pas quelles fonctions PHP utiliser
+- **Prompt envoyé** : comment faire en PHP pour recuperer le resultat d'un `require` de fichier HTML/PHP dans une variable sans l'afficher directement ?
+- **Réponse retenue (résumé)** : `extract(..., EXTR_SKIP)` transforme les cles du tableau en variables sans ecraser celles qui existent deja, et `ob_start()` / `ob_get_clean()` capturent la sortie du `require` dans `$contenu` pour l'injecter dans `layout.php`
+- **Réponse rejetée ou modifiée, avec la raison** : j'ai garde `EXTR_SKIP` et ajoute la verification `is_file($fichier)` avec `erreur(500, ...)`
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `vue()` dans `src/helpers.php` et test avec `layout.php`
+- **Apprentissage (une phrase, avec vos mots)** : la temporisation de sortie (`ob_start` / `ob_get_clean`) permet de mettre le HTML d'une vue dans une variable `$contenu` avant de charger le layout global
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 3 (migration des actions dans `src/actions.php`), niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 15 min, j'avais copie le code de `liste.php` de la seance 2 mais je ne savais pas comment bien separer la requete SQL de l'affichage HTML
+- **Prompt envoyé** : relis mon debut de fonction `action_liste()` et explique moi comment passer les donnees a `vue()` sans mettre de SQL dans le gabarit
+- **Réponse retenue (résumé)** : faire les requetes PDO et la lecture de `$_GET` uniquement dans `src/actions.php`, puis passer le resultat dans le tableau `$donnees` de `vue('liste', [...])`
+- **Réponse rejetée ou modifiée, avec la raison** : j'ai garde ma propre logique de recherche `LIKE` sur designation et etat
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `src/actions.php` et `templates/liste.php`, verification qu'aucun gabarit n'appelle `connecter()`
+- **Apprentissage (une phrase, avec vos mots)** : les actions font tout le travail avec la base de donnees et les gabarits ne font qu'afficher les variables recues
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
