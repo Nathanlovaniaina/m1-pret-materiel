@@ -34,7 +34,7 @@ Il n'y a pas.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 15:58| 1 | Création des classes Database et Equipement. Ajout des méthodes de gestion des équipements.| | |
-| | 2 | | | |
+| 16:15| 2 | Création du fichier autoload.php et modification de public/index.php.|Difficulté à comprendre le chargement automatique.|Utilisation de spl_autoload_register().|
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -44,11 +44,11 @@ Il n'y a pas.
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-> Réponse :
+> Réponse : `static` veut dire qu'on peut appeler la methode directement sur la classe  sans creer une instance. On garde la connexion dans une propriete statique pour ne pas ouvrir une nouvelle connexion PDO a chaque requete. `self::` sert a acceder aux membres statiques de la classe, alors que `$this->` sert pour l'objet courant (une instance).
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle la fonction de l'autoload automatiquement des qu'on utilise une classe qui n'a pas encore ete chargee. Si le nom du fichier ne correspond pas au nom de la classe, la fonction ne trouve pas le fichier et PHP renvoie une erreur fatale (`Class ... not found`).
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
@@ -90,13 +90,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 (autoload et namespaces), niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 5 min, je voyais `spl_autoload_register` dans `app/autoload.php` mais je ne comprenais pas comment ca chargeait les classes sans `require`
+- **Prompt envoyé** : a quoi sert l'autoload et `spl_autoload_register` en PHP ?
+- **Réponse retenue (résumé)** : `spl_autoload_register` enregistre une fonction qui s'execute automatiquement quand on utilise une classe pas encore chargee, pour faire le `require` du bon fichier a partir de son namespace
+- **Réponse rejetée ou modifiée, avec la raison** : rien rejete, juste applique a notre structure `App\...` -> `app/...`
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `app/autoload.php` et `public/index.php`
+- **Apprentissage (une phrase, avec vos mots)** : l'autoload evite d'ecrire plein de `require` a la main en chargeant automatiquement le fichier d'une classe des qu'on l'utilise
 
 ### Échange n° 2
 
