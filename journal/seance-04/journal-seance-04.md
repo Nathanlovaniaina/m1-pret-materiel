@@ -36,7 +36,7 @@ Il n'y a pas.
 | 15:58| 1 | Création des classes Database et Equipement. Ajout des méthodes de gestion des équipements.| | |
 | 16:15| 2 | Création du fichier autoload.php et modification de public/index.php.|Difficulté à comprendre le chargement automatique.|Utilisation de spl_autoload_register().|
 | 16:31| 3 | Création des classes Request, Controller et Router. Organisation des contrôleurs et des vues.|Comment passer les paramètres capturés par le routeur aux méthodes des contrôleurs et gérer les erreurs 404/405.|Instancier le contrôleur avec `$requete`, utiliser `...array_map('intval', $trouve)` et rendre `erreur()` publique.|
-| | 4 | | | |
+| 17:13| 4 | Création du fichier tests/modeles.php et test des méthodes des modèles.| | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -56,7 +56,7 @@ Il n'y a pas.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : Le routeur , les controleurs  et les vues ne peuvent pas etre testes ainsi car ils dependent des requetes HTTP, des redirections et du rendu HTML dans le navigateur.
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -107,6 +107,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : j'ai garde ma propre structure de `routes.php` avec `[Classe::class, 'methode']`
 - **Vérification effectuée (documentation, test, relecture du code)** : relecture de `Router.php`, `Controller.php` et test des routes dans le navigateur
 - **Apprentissage (une phrase, avec vos mots)** : on peut stocker `NomClasse::class` dans un tableau et faire `new $classe($requete)` pour que le routeur reste generique
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 4 (`tests/modeles.php`), niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 10 min, je ne savais pas comment organiser la fonction `verifier()` pour compter les echecs et renvoyer un code de sortie non nul
+- **Prompt envoyé** : a quoi sert la fonction `verifier(bool $condition, string $message)` dans un script de test en PHP et donne moi un petit exemple d'utilisation ?
+- **Réponse retenue (résumé)** : `verifier()` affiche `[OK]` ou `[ÉCHEC]`, incremente un compteur `$echecs` en cas d'echec, et on termine le script par `exit($echecs > 0 ? 1 : 0)`
+- **Réponse rejetée ou modifiée, avec la raison** : j'ai ecrit moi-meme les 10 cas de test sur `Equipement` et `Pret`
+- **Vérification effectuée (documentation, test, relecture du code)** : execution de `php tests/modeles.php` (10 `[OK]`, code de sortie 0)
+- **Apprentissage (une phrase, avec vos mots)** : une simple fonction `verifier()` avec `exit(1)` en cas d'echec permet de tester automatiquement les modeles en ligne de commande sans navigateur
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
