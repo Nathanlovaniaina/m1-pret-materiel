@@ -35,7 +35,7 @@ Il n'y a pas.
 |---|---|---|---|---|
 | 15:58| 1 | Création des classes Database et Equipement. Ajout des méthodes de gestion des équipements.| | |
 | 16:15| 2 | Création du fichier autoload.php et modification de public/index.php.|Difficulté à comprendre le chargement automatique.|Utilisation de spl_autoload_register().|
-| | 3 | | | |
+| 16:31| 3 | Création des classes Request, Controller et Router. Organisation des contrôleurs et des vues.|Comment passer les paramètres capturés par le routeur aux méthodes des contrôleurs et gérer les erreurs 404/405.|Instancier le contrôleur avec `$requete`, utiliser `...array_map('intval', $trouve)` et rendre `erreur()` publique.|
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -52,7 +52,7 @@ Il n'y a pas.
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : `erreur()` est publique parce que le routeur doit pouvoir l'appeler depuis l'exterieur pour afficher les erreurs 404 et 405. Regrouper la validation dans le modele permet de reutiliser les regles de validation.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -100,13 +100,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3 (controleurs et routeur), niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 20 min, j'avais ecrit le debut de `Router::repartir()` et `Controller` mais je ne savais pas comment instancier dynamiquement le controleur a partir du nom de classe et lui passer les parametres captures
+- **Prompt envoyé** : relis mon `Router::repartir()` et explique moi comment instancier une classe en PHP a partir d'une variable `$classe` et appeler sa methode avec `...array_map('intval', $trouve)`
+- **Réponse retenue (résumé)** : en PHP `new $classe($requete)` permet d'instancier la classe stockee dans `$classe`, puis `$controleur->$methode(...)` appelle la methode avec les parametres convertis en entiers
+- **Réponse rejetée ou modifiée, avec la raison** : j'ai garde ma propre structure de `routes.php` avec `[Classe::class, 'methode']`
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `Router.php`, `Controller.php` et test des routes dans le navigateur
+- **Apprentissage (une phrase, avec vos mots)** : on peut stocker `NomClasse::class` dans un tableau et faire `new $classe($requete)` pour que le routeur reste generique
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -118,7 +118,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `Failed opening required '...\seance-04/src/config.php' in ...\seance-04\init.php:2` | `init.php` utilisait encore l'ancien chemin `src/config.php` de la seance 3 au lieu de `config/config.php` | mettre `require __DIR__ . '/config/config.php';` dans `init.php` | mettre a jour les chemins des scripts racine quand on reorganise les dossiers |
+| `Call to undefined method App\Core\Database::connexion() in ...\app\Models\Equipement.php:29` | j'avais nomme la methode `connect()` au lieu de `connexion()` dans `Database.php` | renommer la methode en `connexion()` dans `app/Core/Database.php` | garder les memes noms de methodes partout entre `Database` et les modeles |
 
 ---
 

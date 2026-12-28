@@ -1,2 +1,8 @@
 [2026-12-23 17:50:19] GET /src/db.php 404
 [2026-12-23 17:50:19] GET /css/style.css 404
+[2026-12-28 13:40:27] GET / 200
+[2026-12-28 13:40:27] GET /css/style.css 404
+[2026-12-28 13:40:29] GET /equipements 200
+[2026-12-28 13:40:29] GET /css/style.css 404
+[2026-12-28 13:40:30] GET /prets/nouveau 200
+[2026-12-28 13:40:30] GET /css/style.css 404

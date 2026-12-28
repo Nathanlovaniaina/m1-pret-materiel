@@ -7,7 +7,7 @@ class Database
 {
     private static ?PDO $pdo = null;
 
-    public static function connect(): PDO
+    public static function connexion(): PDO
     {
         if (self::$pdo === null) {
             self::$pdo = new PDO('sqlite:' . DB_FILE);
