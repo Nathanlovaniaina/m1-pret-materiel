@@ -2,14 +2,14 @@
 
 | | |
 |---|---|
-| **Numéro ETU** |  |
-| **Nom et prénom** |  |
-| **Date** |  |
+| **Numéro ETU** | ETU003241|
+| **Nom et prénom** | ANDRIAMAROZAKA Lovaniaina Nathanael|
+| **Date** | 28-12-2026|
 | **Durée réelle** | |
-| **Dépôt public** |  |
+| **Dépôt public** |https://github.com/Nathanlovaniaina/m1-pret-materiel.git  |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
 | **Dernier commit** | |
-| **Système et version de PHP** |  |
+| **Système et version de PHP** |Windows 11 - PHP 8.6.1 |
 
 ---
 
@@ -19,21 +19,21 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | x | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | x | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | x |
+| Écrire un test automatisé simple | ☐ | x | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | x | ☐ |
 
 Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit traiter.
-
+Il n'y a pas.
 ---
 
 ## 2. Journal des étapes
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 15:58| 1 | Création des classes Database et Equipement. Ajout des méthodes de gestion des équipements.| | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
