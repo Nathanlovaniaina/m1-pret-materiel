@@ -39,8 +39,12 @@ class Pret
         if ($date_retour === '') {
             $errors[] = "Date de retour necessaire";
         }
-        if ($date_sortie !== '' && $date_retour !== '' && $date_retour < $date_sortie) {
-            $errors[] = "La date de retour prévue ne peut pas être antérieure à la date de sortie";
+        if ($date_sortie !== '' && $date_retour !== '') {
+            if ($date_retour < $date_sortie) {
+                $errors[] = "La date de retour prévue ne peut pas être antérieure à la date de sortie";
+            } elseif ((new \DateTimeImmutable($date_sortie))->diff(new \DateTimeImmutable($date_retour))->days > 14) {
+                $errors[] = "Un prêt ne peut pas dépasser 14 jours";
+            }
         }
 
         return $errors;

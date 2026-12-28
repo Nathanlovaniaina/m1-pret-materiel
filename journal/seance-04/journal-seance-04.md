@@ -37,7 +37,7 @@ Il n'y a pas.
 | 16:15| 2 | Création du fichier autoload.php et modification de public/index.php.|Difficulté à comprendre le chargement automatique.|Utilisation de spl_autoload_register().|
 | 16:31| 3 | Création des classes Request, Controller et Router. Organisation des contrôleurs et des vues.|Comment passer les paramètres capturés par le routeur aux méthodes des contrôleurs et gérer les erreurs 404/405.|Instancier le contrôleur avec `$requete`, utiliser `...array_map('intval', $trouve)` et rendre `erreur()` publique.|
 | 17:13| 4 | Création du fichier tests/modeles.php et test des méthodes des modèles.| | |
-| | 5 | | | |
+| | 5 | Ajout de la règle des 14 jours et vérification des dépendances avec grep.| | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -60,7 +60,7 @@ Il n'y a pas.
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : Un seul fichier a du etre modifie : `app/Models/Pret.php` (dans la methode `Pret::valider()`). Dans l'application de la seance 2, il aurait fallu modifier directement `formulaire.php` au milieu du code HTML/SQL, et si un autre formulaire existait, dupliquer la regle.
 
 ---
 
@@ -68,11 +68,11 @@ Il n'y a pas.
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 10 écrites, 10 réussies (`[OK]`, code de sortie 0) | Oui |
+| `grep -rn "Database" app/Controllers app/Views` | aucune correspondance (0 ligne) | Oui |
+| `grep -rnE "echo|<html|<div" app/Models` | aucune correspondance (0 ligne) | Oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | aucune correspondance (0 ligne) | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | toutes les routes et codes HTTP conservés | Oui |
 
 ---
 
