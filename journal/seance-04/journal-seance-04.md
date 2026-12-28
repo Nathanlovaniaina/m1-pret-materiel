@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003241|
 | **Nom et prénom** | ANDRIAMAROZAKA Lovaniaina Nathanael|
 | **Date** | 28-12-2026|
-| **Durée réelle** | |
+| **Durée réelle** | 2 heure et 19 minutes|
 | **Dépôt public** |https://github.com/Nathanlovaniaina/m1-pret-materiel.git  |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
+| **Dernier commit** | Réponse JSON|
 | **Système et version de PHP** |Windows 11 - PHP 8.6.1 |
 
 ---
@@ -37,8 +37,8 @@ Il n'y a pas.
 | 16:15| 2 | Création du fichier autoload.php et modification de public/index.php.|Difficulté à comprendre le chargement automatique.|Utilisation de spl_autoload_register().|
 | 16:31| 3 | Création des classes Request, Controller et Router. Organisation des contrôleurs et des vues.|Comment passer les paramètres capturés par le routeur aux méthodes des contrôleurs et gérer les erreurs 404/405.|Instancier le contrôleur avec `$requete`, utiliser `...array_map('intval', $trouve)` et rendre `erreur()` publique.|
 | 17:13| 4 | Création du fichier tests/modeles.php et test des méthodes des modèles.| | |
-| | 5 | Ajout de la règle des 14 jours et vérification des dépendances avec grep.| | |
-| | 6 | | | |
+| 17:31| 5 | Ajout de la règle des 14 jours et vérification des dépendances avec grep.| | |
+| 17:38| 6 | Ajouter une méthode json() au contrôleur de base et une route /api/equipements qui renvoie la liste en JSON avec le bon en-tête| | |
 
 ### Questions posées par le TP
 
@@ -111,12 +111,22 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 3
 
 - **Partie / niveau** : Partie 4 (`tests/modeles.php`), niveau 2
-- **Essai seul avant le prompt (durée, résultat)** : 10 min, je ne savais pas comment organiser la fonction `verifier()` pour compter les echecs et renvoyer un code de sortie non nul
+- **Essai seul avant le prompt (durée, résultat)** : 5 min, je ne savais pas comment organiser la fonction `verifier()` pour compter les echecs et renvoyer un code de sortie non nul
 - **Prompt envoyé** : a quoi sert la fonction `verifier(bool $condition, string $message)` dans un script de test en PHP et donne moi un petit exemple d'utilisation ?
 - **Réponse retenue (résumé)** : `verifier()` affiche `[OK]` ou `[ÉCHEC]`, incremente un compteur `$echecs` en cas d'echec, et on termine le script par `exit($echecs > 0 ? 1 : 0)`
 - **Réponse rejetée ou modifiée, avec la raison** : j'ai ecrit moi-meme les 10 cas de test sur `Equipement` et `Pret`
 - **Vérification effectuée (documentation, test, relecture du code)** : execution de `php tests/modeles.php` (10 `[OK]`, code de sortie 0)
 - **Apprentissage (une phrase, avec vos mots)** : une simple fonction `verifier()` avec `exit(1)` en cas d'echec permet de tester automatiquement les modeles en ligne de commande sans navigateur
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 6 / Defi C (Reponse JSON `/api/equipements`), niveau 3
+- **Essai seul avant le prompt (durée, résultat)** : 5 min, je ne savais pas si il fallait une bibliotheque externe en PHP pour generer du JSON
+- **Prompt envoyé** : est ce qu'il y a une classe ou bibliotheque en PHP pour creer du JSON et quel en-tete HTTP envoyer ?
+- **Réponse retenue (résumé)** : PHP integre directement `json_encode($donnees, JSON_UNESCAPED_UNICODE)` sans bibliotheque, avec l'en-tete `Content-Type: application/json; charset=utf-8`
+- **Réponse rejetée ou modifiée, avec la raison** : rien rejete, ajoute dans `Controller::json()` puis utilise dans `EquipementController::apiListe()`
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `Controller.php`, `EquipementController.php` et `config/routes.php`
+- **Apprentissage (une phrase, avec vos mots)** : `json_encode()` transforme directement un tableau PHP en JSON et `Content-Type: application/json` indique au client le format de la reponse
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -135,10 +145,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : C (Réponse JSON)
+- **Démarche suivie** : ajout de `json(mixed $donnees, int $code = 200)` dans `Controller.php` avec `json_encode(..., JSON_UNESCAPED_UNICODE)` et `Content-Type: application/json; charset=utf-8`, ajout de `apiListe()` dans `EquipementController.php` et de la route `GET /api/equipements` dans `config/routes.php`
+- **Résultat** (captures dans `journal/seance-04/captures/`) : `/api/equipements` renvoie la liste des équipements au format JSON avec le bon en-tête HTTP
+- **Limites constatées** : pas de pagination ni de filtrage sur l'endpoint API pour l'instant
 
 ---
 
@@ -146,60 +156,61 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Le modele gere les donnees et les regles metier ; la vue affiche le HTML avec les donnees recues ; le controleur recoit la requete HTTP, appelle le modele et choisit la vue ou la redirection.
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> 1. Les controleurs et les vues ne font jamais de SQL et n'appellent pas `Database`. 
+> 2. Les modeles ne contiennent jamais de HTML, ne lisent pas `$_GET`/`$_POST` et ne font pas de redirection.
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le chargeur automatique (`spl_autoload_register`) charge automatiquement le fichier d'une classe quand on l'utilise
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Pour verifier rapidement les requetes SQL et les regles de validation en ligne de commande sur une base temporaire, et ca facilite la verification que toutes les fonctions sont correctes lors de la passation du code ou apres une modification.
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Une methode `static` s'appelle directement sur la classe sans avoir besion de creer une instance, alors qu'une methode d'instance s'appelle sur un objet cree avec `new`.
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> Il n'y a pas encore de couche Repository (les requetes SQL sont directement dans les modeles), et on a du ecrire a la main le routeur, la validation et le moteur de vues alors que des bibliotheques existent.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : l'architecture MVC (separation entre Modeles, Controleurs et Vues) et l'autoloading avec `spl_autoload_register`
+- **Une notion encore floue** : la gestion des exceptions et des erreurs dans les transactions PDO
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `app/Core/Router.php`, ligne 28 (`$controleur->$methode_controleur(...array_map('intval', $trouve));`)
+- **Part du travail assistée par l'IA** (estimation en %) : 40 %
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 5** :
+  1. Le routeur (`Router`) et l'objet `Request`
+  2. Le moteur de templates / vues (`Controller::vue()` avec `ob_start()` et `extract()`)
+  3. La validation des formulaires (`Pret::valider()`)
+- **Question à poser en début de séance 5** : comment installer et utiliser des bibliotheques externes avec Composer pour remplacer ce qu'on a ecrit a la main ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | x | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | x | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | x |
+| Écrire un test automatisé simple | ☐ | x | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | x | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-04/` du dépôt public
+- [x] Captures dans `journal/seance-04/captures/`
+- [x] Sources placées dans `seance-04/`, commits poussés
+- [x] Tag `seance-04` créé et poussé

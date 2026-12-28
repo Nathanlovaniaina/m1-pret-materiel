@@ -46,4 +46,9 @@ class EquipementController extends Controller
             'etat_color' => $this->etatCouleurs(),
         ], $equipement['reference'] . ' · ' . $equipement['designation']);
     }
+
+    public function apiListe(): void
+    {
+        $this->json(Equipement::tous());
+    }
 }
