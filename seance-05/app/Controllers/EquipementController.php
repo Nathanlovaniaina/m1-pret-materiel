@@ -44,4 +44,19 @@ class EquipementController
             'etat_color' => $this->etatCouleurs(),
         ], $equipement['reference'] . ' · ' . $equipement['designation']);
     }
+
+    public function apiListe(): void
+    {
+        Flight::json(Equipement::tous());
+    }
+
+    public function apiDetail(string $id): void
+    {
+        $equipement = Equipement::trouver((int) $id);
+        if (!$equipement) {
+            Flight::json(['erreur' => 'Équipement introuvable.'], 404);
+            return;
+        }
+        Flight::json($equipement);
+    }
 }
