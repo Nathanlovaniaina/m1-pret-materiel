@@ -21,15 +21,11 @@ class EquipementController
         $q = trim((string) (Flight::request()->query->q ?? ''));
         $equipements = Equipement::tous($q);
 
-        Flight::render('liste', [
+        afficher('liste', [
             'equipements' => $equipements,
             'q' => $q,
             'etat_color' => $this->etatCouleurs(),
-        ], 'contenu');
-        Flight::render('layout', [
-            'titre_page' => 'Équipements - ' . NOM_APPLICATION,
-            'chemin_actif' => Flight::request()->url,
-        ]);
+        ], 'Équipements');
     }
 
     public function detail(string $id): void
@@ -37,28 +33,15 @@ class EquipementController
         $id = (int) $id;
         $equipement = Equipement::trouver($id);
         if (!$equipement) {
-            Flight::response()->status(404);
-            Flight::render('erreur', [
-                'code' => 404,
-                'message' => 'Équipement introuvable.',
-            ], 'contenu');
-            Flight::render('layout', [
-                'titre_page' => 'Erreur 404 - ' . NOM_APPLICATION,
-                'chemin_actif' => Flight::request()->url,
-            ]);
-            return;
+            erreur(404, 'Équipement introuvable.');
         }
 
         $prets = Pret::deEquipement($id);
 
-        Flight::render('detail', [
+        afficher('detail', [
             'equipement' => $equipement,
             'prets' => $prets,
             'etat_color' => $this->etatCouleurs(),
-        ], 'contenu');
-        Flight::render('layout', [
-            'titre_page' => $equipement['reference'] . ' · ' . $equipement['designation'] . ' - ' . NOM_APPLICATION,
-            'chemin_actif' => Flight::request()->url,
-        ]);
+        ], $equipement['reference'] . ' · ' . $equipement['designation']);
     }
 }

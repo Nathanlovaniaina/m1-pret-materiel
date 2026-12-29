@@ -35,7 +35,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 | 19:40| 1 | Configurer Composer (`composer.json` + autoload PSR-4) et installer Flight|Erreur `The openssl extension is required for SSL/TLS protection` lors de `composer require`.|Activer `extension=openssl` et `extension_dir = "ext"` dans `php.ini`.|
 | 20:02| 2 | Créer le point d'entrée `public/index.php` avec la première route Flight| | |
-| | 3 | | | |
+| 20:21| 3 | Migrer les contrôleurs, modèles et vues vers Flight| | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -64,14 +64,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | 200, page d'accueil affichee | Oui |
+| `GET /equipements/2` | 200, fiche de l'equipement 2 affichee | Oui |
+| `GET /equipements/abc` | 404, page d'erreur (`notFound` car contrainte `@id:[0-9]+`) | Oui |
+| `GET /equipements/999` | 404, message "Équipement introuvable." | Oui |
+| `POST /prets/nouveau` avec des données invalides | 200, formulaire re-affiche avec les erreurs et les valeurs saisies | Oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | 303, redirection vers `/equipements/{id}` | Oui |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | 404 (ou 405 selon Flight `notFound`) | Oui |
+| `php tests/modeles.php` | 10 `[OK]`, code de sortie 0 | Oui |
 
 ---
 

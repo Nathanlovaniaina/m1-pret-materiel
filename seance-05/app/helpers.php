@@ -7,8 +7,11 @@ function chemin_courant(): string
 
 function erreur(int $code, string $message): void
 {
-    http_response_code($code);
-    vue('erreur', ['code' => $code, 'message' => $message], "Erreur $code");
+    Flight::response()->status($code);
+    afficher('erreur', [
+        'code' => $code,
+        'message' => $message,
+    ], "Erreur $code");
     exit;
 }
 
@@ -33,22 +36,11 @@ function rediriger(string $chemin, int $code = 302): never
     exit;
 }
 
-function vue(string $gabarit, array $donnees = [], string $titre = ''): void
+function afficher(string $gabarit, array $donnees = [], string $titre = ''): void
 {
-    $fichier = RACINE . '/templates/' . ltrim($gabarit, '/') . '.php';
-    if (!is_file($fichier)) {
-        erreur(500, 'Gabarit introuvable.');
-        return;
-    }
-
-    extract($donnees, EXTR_SKIP);
-
-    ob_start();
-    require $fichier;
-    $contenu = ob_get_clean();
-
-    $titre_page = $titre !== '' ? $titre . ' - ' . NOM_APPLICATION : NOM_APPLICATION;
-    $chemin_actif = chemin_courant();
-
-    require RACINE . '/templates/layout.php';
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', [
+        'titre_page' => $titre !== '' ? $titre . ' - ' . NOM_APPLICATION : NOM_APPLICATION,
+        'chemin_actif' => Flight::request()->url,
+    ]);
 }

@@ -11,7 +11,7 @@ class PretController
     {
         $equipements = Equipement::disponibles();
 
-        Flight::render('formulaire', [
+        afficher('formulaire', [
             'equipements' => $equipements,
             'errors' => [],
             'nom_emprunteur' => '',
@@ -20,11 +20,7 @@ class PretController
             'date_sortie' => '',
             'date_retour' => '',
             'remarques' => '',
-        ], 'contenu');
-        Flight::render('layout', [
-            'titre_page' => 'Nouveau prêt - ' . NOM_APPLICATION,
-            'chemin_actif' => Flight::request()->url,
-        ]);
+        ], 'Nouveau prêt');
     }
 
     public function enregistrer(): void
@@ -61,7 +57,7 @@ class PretController
             return;
         }
 
-        Flight::render('formulaire', [
+        afficher('formulaire', [
             'equipements' => $equipements,
             'errors' => $errors,
             'nom_emprunteur' => $nom_emprunteur,
@@ -70,27 +66,14 @@ class PretController
             'date_sortie' => $date_sortie,
             'date_retour' => $date_retour,
             'remarques' => $remarques,
-        ], 'contenu');
-        Flight::render('layout', [
-            'titre_page' => 'Nouveau prêt - ' . NOM_APPLICATION,
-            'chemin_actif' => Flight::request()->url,
-        ]);
+        ], 'Nouveau prêt');
     }
 
     public function retour(string $id): void
     {
         $equipement_id = Pret::rendre((int) $id);
         if ($equipement_id === null) {
-            Flight::response()->status(404);
-            Flight::render('erreur', [
-                'code' => 404,
-                'message' => 'Prêt introuvable.',
-            ], 'contenu');
-            Flight::render('layout', [
-                'titre_page' => 'Erreur 404 - ' . NOM_APPLICATION,
-                'chemin_actif' => Flight::request()->url,
-            ]);
-            return;
+            erreur(404, 'Prêt introuvable.');
         }
 
         Flight::redirect(url('/equipements/' . $equipement_id));
