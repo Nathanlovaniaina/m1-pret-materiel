@@ -44,7 +44,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse : `composer.lock` contient la liste exacte des versions des paquets installes. On le versionne pour que tout le monde installe exactement les memes versions. `composer install` installe les versions du `composer.lock`, alors que `composer update` cherche les dernieres versions compatibles dans `composer.json` et met a jour `composer.lock`.
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
@@ -99,13 +99,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 1 (configuration de `composer.json` et autoload PSR-4), niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 5 min, `composer init` avait cree `composer.json` mais je ne comprenais pas comment remplir la section `autoload`
+- **Prompt envoyé** : donne moi une documentation sur comment configurer `composer.json` et a quoi correspond chaque valeur (notamment `autoload` et `psr-4`)
+- **Réponse retenue (résumé)** : `"psr-4": { "App\\": "app/" }` associe le namespace `App\` au dossier `app/`, et `composer dump-autoload` regenere `vendor/autoload.php`
+- **Réponse rejetée ou modifiée, avec la raison** : rien rejete, applique directement dans `composer.json`
+- **Vérification effectuée (documentation, test, relecture du code)** : `composer dump-autoload` puis `php tests/modeles.php` (10 `[OK]`)
+- **Apprentissage (une phrase, avec vos mots)** : dans `composer.json`, la section `autoload` en `psr-4` remplace notre ancien `app/autoload.php` fait maison
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
