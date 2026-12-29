@@ -1,38 +1,43 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
+use Flight;
 
-class PretController extends Controller
+class PretController
 {
     public function formulaire(): void
     {
         $equipements = Equipement::disponibles();
 
-        $this->vue('formulaire', [
+        Flight::render('formulaire', [
             'equipements' => $equipements,
             'errors' => [],
             'nom_emprunteur' => '',
             'email' => '',
-            'id_equipement' => (int) $this->requete->get('equipement'),
+            'id_equipement' => (int) (Flight::request()->query->equipement ?? 0),
             'date_sortie' => '',
             'date_retour' => '',
             'remarques' => '',
-        ], 'Nouveau prêt');
+        ], 'contenu');
+        Flight::render('layout', [
+            'titre_page' => 'Nouveau prêt - ' . NOM_APPLICATION,
+            'chemin_actif' => Flight::request()->url,
+        ]);
     }
 
     public function enregistrer(): void
     {
         $equipements = Equipement::disponibles();
+        $data = Flight::request()->data;
 
-        $nom_emprunteur = $this->requete->post('emprunteur');
-        $email = $this->requete->post('email');
-        $id_equipement = (int) $this->requete->post('equipement');
-        $date_sortie = $this->requete->post('date_sortie');
-        $date_retour = $this->requete->post('date_retour');
-        $remarques = $this->requete->post('remarques');
+        $nom_emprunteur = trim((string) ($data->emprunteur ?? ''));
+        $email = trim((string) ($data->email ?? ''));
+        $id_equipement = (int) ($data->equipement ?? 0);
+        $date_sortie = trim((string) ($data->date_sortie ?? ''));
+        $date_retour = trim((string) ($data->date_retour ?? ''));
+        $remarques = trim((string) ($data->remarques ?? ''));
 
         $errors = Pret::valider([
             'emprunteur' => $nom_emprunteur,
@@ -52,10 +57,11 @@ class PretController extends Controller
                 'remarques' => $remarques !== '' ? $remarques : null,
             ]);
 
-            $this->rediriger('/equipements/' . $id_equipement);
+            Flight::redirect(url('/equipements/' . $id_equipement));
+            return;
         }
 
-        $this->vue('formulaire', [
+        Flight::render('formulaire', [
             'equipements' => $equipements,
             'errors' => $errors,
             'nom_emprunteur' => $nom_emprunteur,
@@ -64,17 +70,29 @@ class PretController extends Controller
             'date_sortie' => $date_sortie,
             'date_retour' => $date_retour,
             'remarques' => $remarques,
-        ], 'Nouveau prêt');
+        ], 'contenu');
+        Flight::render('layout', [
+            'titre_page' => 'Nouveau prêt - ' . NOM_APPLICATION,
+            'chemin_actif' => Flight::request()->url,
+        ]);
     }
 
-    public function retour(int $id): void
+    public function retour(string $id): void
     {
-        $equipement_id = Pret::rendre($id);
+        $equipement_id = Pret::rendre((int) $id);
         if ($equipement_id === null) {
-            $this->erreur(404, 'Prêt introuvable.');
+            Flight::response()->status(404);
+            Flight::render('erreur', [
+                'code' => 404,
+                'message' => 'Prêt introuvable.',
+            ], 'contenu');
+            Flight::render('layout', [
+                'titre_page' => 'Erreur 404 - ' . NOM_APPLICATION,
+                'chemin_actif' => Flight::request()->url,
+            ]);
             return;
         }
 
-        $this->rediriger('/equipements/' . $equipement_id);
+        Flight::redirect(url('/equipements/' . $equipement_id));
     }
 }

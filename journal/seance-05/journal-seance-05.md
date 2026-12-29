@@ -34,7 +34,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 19:40| 1 | Configurer Composer (`composer.json` + autoload PSR-4) et installer Flight|Erreur `The openssl extension is required for SSL/TLS protection` lors de `composer require`.|Activer `extension=openssl` et `extension_dir = "ext"` dans `php.ini`.|
-| | 2 | | | |
+| 20:02| 2 | Créer le point d'entrée `public/index.php` avec la première route Flight| | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : C'est notre code qui cree l'objet controleur. Si la methode declare `int $id`, Flight passe les parametres captures de l'URL comme des chaines (`string`), ce qui peut provoquer une `TypeError` (`Argument #1 ($id) must be of type int, string given`) : il faut donc declarer `string $id` et caster `(int) $id` dans la methode.
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
@@ -106,6 +106,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : rien rejete, applique directement dans `composer.json`
 - **Vérification effectuée (documentation, test, relecture du code)** : `composer dump-autoload` puis `php tests/modeles.php` (10 `[OK]`)
 - **Apprentissage (une phrase, avec vos mots)** : dans `composer.json`, la section `autoload` en `psr-4` remplace notre ancien `app/autoload.php` fait maison
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 2 (decouverte de Flight), niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 5 min, je connaissais Spring Boot mais je ne savais pas comment fonctionnent les routes, les vues et les requetes dans Flight
+- **Prompt envoyé** : donne moi une documentation complete sur Flight PHP en faisant le lien avec Spring Boot que je connais deja
+- **Réponse retenue (résumé)** : `Flight::route()` remplace `@GetMapping`/`@PostMapping`, `Flight::request()` donne les parametres GET/POST, `Flight::render()` gere les vues et `Flight::redirect()` fait les redirections
+- **Réponse rejetée ou modifiée, avec la raison** : rien rejete, j'ai garde seulement les methodes utiles pour le TP
+- **Vérification effectuée (documentation, test, relecture du code)** : lecture de la documentation et test des premieres routes dans `public/index.php`
+- **Apprentissage (une phrase, avec vos mots)** : Flight est un micro-framework beaucoup plus leger que Spring Boot, base sur des methodes statiques (`Flight::route`, `Flight::request`, `Flight::render`)
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
