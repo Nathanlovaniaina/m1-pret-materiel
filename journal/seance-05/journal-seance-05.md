@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 20:02| 2 | Créer le point d'entrée `public/index.php` avec la première route Flight| | |
 | 20:21| 3 | Migrer les contrôleurs, modèles et vues vers Flight| | |
 | 20:56| 4 | Compléter le tableau de comparaison entre MVC maison et Flight| | |
-| | 5 | | | |
+| 21:06| 5 | Lire le code source de Flight dans `vendor/flightphp/core`| | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -56,7 +56,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : Notre routeur de la seance 4 convertissait les parametres en `int` et renvoyait `302` pour les redirections, alors que Flight passe les parametres en `string` et renvoie `303` par defaut. Lire le code source permet de voir exactement comment la bibliotheque fonctionne (ex: `matchUrl()`, `405` dans `Router.php`) meme quand la documentation ne donne pas tous les details.
 
 ---
 
@@ -129,6 +129,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : rien rejete, j'ai garde seulement les methodes utiles pour le TP
 - **Vérification effectuée (documentation, test, relecture du code)** : lecture de la documentation et test des premieres routes dans `public/index.php`
 - **Apprentissage (une phrase, avec vos mots)** : Flight est un micro-framework beaucoup plus leger que Spring Boot, base sur des methodes statiques (`Flight::route`, `Flight::request`, `Flight::render`)
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 5 (lecture du code source de Flight), niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 10 min, j'ai ouvert `Route.php` et `Router.php` mais il y avait beaucoup de lignes et je ne savais pas ou exactement `@id:[0-9]+` et le code 405 etaient geres
+- **Prompt envoyé** : explique moi dans `Route.php` et `Router.php` de Flight ou `@id:[0-9]+` est transforme en regex et ou le code 405 / 303 est decide
+- **Réponse retenue (résumé)** : `Route::matchUrl()` transforme `@nom:motif` avec `preg_replace_callback`, `Router.php` capture `executedRoute` pour le 405 quand l'URL correspond mais pas la methode, et `Engine::_redirect()` utilise `303` par defaut
+- **Réponse rejetée ou modifiée, avec la raison** : rien rejete, j'ai verifie directement les lignes indiquees dans `vendor/flightphp/core/flight/`
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `Route.php` (lignes 105-176), `Router.php` (lignes 283-287) et `Engine.php`
+- **Apprentissage (une phrase, avec vos mots)** : lire le code source d'une bibliotheque permet de comprendre exactement ses choix (regex nommees, 405, redirection 303)
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
