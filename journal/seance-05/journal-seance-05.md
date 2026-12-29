@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003241|
 | **Nom et prénom** | ANDRIAMAROZAKA Lovaniaina Nathanael|
 | **Date** | 29-12-2026|
-| **Durée réelle** | |
+| **Durée réelle** | 2h|
 | **Dépôt public** |https://github.com/Nathanlovaniaina/m1-pret-materiel.git  |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** | |
+| **Dernier commit** | API JSON|
 | **Système et version de PHP** |Windows 11 - PHP 8.6.1 |
 
 ---
