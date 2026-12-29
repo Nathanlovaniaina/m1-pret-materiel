@@ -36,7 +36,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 19:40| 1 | Configurer Composer (`composer.json` + autoload PSR-4) et installer Flight|Erreur `The openssl extension is required for SSL/TLS protection` lors de `composer require`.|Activer `extension=openssl` et `extension_dir = "ext"` dans `php.ini`.|
 | 20:02| 2 | Créer le point d'entrée `public/index.php` avec la première route Flight| | |
 | 20:21| 3 | Migrer les contrôleurs, modèles et vues vers Flight| | |
-| | 4 | | | |
+| 20:56| 4 | Compléter le tableau de comparaison entre MVC maison et Flight| | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -52,7 +52,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+> Réponse : Flight gere le routage, la lecture de la requete GET/POST, le rendu des vues, les redirections et les erreurs 404, et Composer gere le chargement des classes. Ce qui reste a notre charge est la logique de l'application : les modeles (`Equipement`, `Pret`), les requetes SQL avec PDO, la validation des donnees, les controleurs et les vues HTML.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
@@ -72,6 +72,19 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | `POST /prets/nouveau` avec des données valides (code de redirection) | 303, redirection vers `/equipements/{id}` | Oui |
 | `GET /prets/3/retour` (route déclarée en POST seulement) | 404 (ou 405 selon Flight `notFound`) | Oui |
 | `php tests/modeles.php` | 10 `[OK]`, code de sortie 0 | Oui |
+
+### Tableau de comparaison (partie 4)
+
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
+|---|---|---|---|
+| Lecture de la méthode et du chemin | `Request::methode()`, `Request::chemin()` | `Flight::request()->method`, `Flight::request()->url` | ~12 |
+| Correspondance des routes | `Router::repartir()` avec `preg_match` | `Flight::route()` et `Flight::start()` | ~20 |
+| Paramètres d'URL | `array_map('intval', $trouve)` dans `Router` | `@id:[0-9]+` passé en argument à la méthode | ~5 |
+| Lecture de GET et POST | `Request::get()`, `Request::post()` | `Flight::request()->query`, `Flight::request()->data` | ~10 |
+| Rendu des vues | `Controller::vue()` (`ob_start`, `extract`, `layout.php`) | `Flight::render()` + `afficher()` dans `helpers.php` | ~18 |
+| Réponses 404 et 405 | `Router::repartir()` + `Controller::erreur()` | `Flight::map('notFound', ...)` + `erreur()` | ~10 |
+| Redirection | `Controller::rediriger()` (`header('Location: ...')`) | `Flight::redirect()` | ~5 |
+| Chargement des classes | `app/autoload.php` (`spl_autoload_register`) | `vendor/autoload.php` (Composer PSR-4) | ~15 |
 
 ---
 
