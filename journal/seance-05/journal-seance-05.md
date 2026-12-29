@@ -33,7 +33,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 19:40| 1 | Configurer Composer (`composer.json` + autoload PSR-4) et installer Flight|Erreur `The openssl extension is required for SSL/TLS protection` lors de `composer require`.|Activer `extension=openssl` et `extension_dir = "ext"` dans `php.ini`.|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -89,13 +89,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 1 (installation de Flight avec Composer), niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 5 min, j'ai lance `composer require flightphp/core` mais ca a bloque avec une erreur sur `openssl`
+- **Prompt envoyé** : explique moi cette erreur Composer : `The openssl extension is required for SSL/TLS protection but is not available.`
+- **Réponse retenue (résumé)** : l'extension `openssl` de PHP n'est pas activee dans `php.ini`, il faut decommenter `extension=openssl` et `extension_dir = "ext"` puis relancer `composer require`
+- **Réponse rejetée ou modifiée, avec la raison** : je n'ai pas desactive TLS (`disable-tls`) car ce n'est pas securise
+- **Vérification effectuée (documentation, test, relecture du code)** : modification de `php.ini` et relance de `composer require flightphp/core` qui a reussi
+- **Apprentissage (une phrase, avec vos mots)** : Composer a besoin de l'extension `openssl` de PHP pour telecharger les paquets en HTTPS de facon securisee
 
 ### Échange n° 2
 
@@ -117,7 +117,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `The openssl extension is required for SSL/TLS protection but is not available.` | l'extension `openssl` n'etait pas activee dans `php.ini` | decommenter `extension=openssl` et `extension_dir = "ext"` dans `php.ini` | verifier les extensions PHP actives avec `php -m` avant d'utiliser Composer |
 
 ---
 
