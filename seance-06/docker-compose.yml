@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - donnees:/var/www/html/data
+    environment:
+      - DB_FILE=/var/www/html/data/pret.sqlite
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://localhost/') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  donnees:
