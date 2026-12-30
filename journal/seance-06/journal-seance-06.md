@@ -50,7 +50,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 |---|---|---|---|---|
 | 15:33| 1 | Tester les premiers conteneurs Docker| | |
 | 15:47| 2 | Écrire le `Dockerfile` et construire l'image de l'application|Je ne connaissais pas la commande `a2enconf` pour Apache.|Compris qu'elle active la conf dans `/etc/apache2/conf-available/`.|
-| | 3 | | | |
+| 16:12| 3 | Configurer `docker-compose.yml` et les variables d'environnement| | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -67,7 +67,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse :
+> Réponse : Mettre la configuration dans l'environnement permet de changer les paramètres (chemin de la base, mots de passe) selon la machine ou le serveur sans modifier le code ni reconstruire l'image. `docker compose down` arrête et supprime les conteneurs en gardant les volumes (donc les données), alors que `docker compose down -v` supprime aussi les volumes et efface la base.
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
@@ -83,13 +83,13 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `docker compose up --build` : application accessible sur `http://localhost:8080` | | |
-| Logs du premier démarrage : création de la base | | |
-| Logs d'un second démarrage : pas de recréation | | |
-| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | | |
-| `docker compose down -v` puis `docker compose up` : état de la base | | |
-| Application lancée sans Docker (`php -S localhost:8000 -t public`) | | |
-| `php tests/modeles.php` sur la machine hôte | | |
+| `docker compose up --build` : application accessible sur `http://localhost:8080` | Page d'accueil et liste des équipements affichées sur `http://localhost:8080` | Oui |
+| Logs du premier démarrage : création de la base | `Base créée : 4 équipements` affiché par `entrypoint.sh` (`php init.php`) | Oui |
+| Logs d'un second démarrage : pas de recréation | La base existe déjà dans le volume, `init.php` n'est pas relancé | Oui |
+| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | Oui, le prêt créé est toujours présent grâce au volume `donnees` | Oui |
+| `docker compose down -v` puis `docker compose up` : état de la base | Volume supprimé, la base est recréée à neuf avec les 4 équipements de `schema.sql` | Oui |
+| Application lancée sans Docker (`php -S localhost:8000 -t public`) | Fonctionne normalement en utilisant `data/pret.sqlite` par défaut | Oui |
+| `php tests/modeles.php` sur la machine hôte | 10 `[OK]`, code de sortie 0 | Oui |
 
 ---
 
@@ -118,13 +118,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3 (`docker-compose.yml` et configuration), niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 10 min, je ne connaissais pas bien la syntaxe YAML de `docker-compose.yml` (`services`, `build`, `ports`, `volumes`)
+- **Prompt envoyé** : donne moi une documentation sur `docker-compose.yml` et explique a quoi correspond chaque valeur (`services`, `build`, `ports`, `volumes`, `environment`)
+- **Réponse retenue (résumé)** : `services` declare les conteneurs, `build: .` construit depuis le `Dockerfile` local, `ports: "8080:80"` relie le port hote au port conteneur et `volumes` persiste `/var/www/html/data`
+- **Réponse rejetée ou modifiée, avec la raison** : rien rejete, j'ai ecrit mon propre `docker-compose.yml` avec le service `web` et le volume `donnees`
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `docker-compose.yml` et test avec `docker compose up --build`
+- **Apprentissage (une phrase, avec vos mots)** : `docker-compose.yml` permet de lancer et configurer toute l'application avec une seule commande (`docker compose up`) sans retaper les options `-p` et `-v`
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
