@@ -75,7 +75,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse :
+> Réponse : À chaque modification d'un fichier PHP ou d'une vue, la couche `COPY . .` serait invalidée et Docker devrait ré-exécuter `composer install` (télécharger/installer `vendor/`), ce qui rendrait chaque build beaucoup plus lent.
 
 ---
 
@@ -96,9 +96,9 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 ## 4. Expériences A et B (parties 4 et 5)
 
 - **Expérience A : résultat avec volume, avec `down -v`, sans volume** : Avec le volume (`donnees`), le prêt créé reste présent après `down` et `up -d`. Avec `down -v`, le volume est supprimé et `entrypoint.sh` réinitialise la base (`Base créée : 4 équipements`). Sans volume, le prêt est perdu dès qu'on fait `down` puis `up -d` car le conteneur est recréé à neuf.
-- **Expérience B : durée de la 2e construction sans modification** :
-- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
-- **Expérience B : taille de l'image et couche la plus lourde** :
+- **Expérience B : durée de la 2e construction sans modification** : quasi instantanée (< 1 seconde), toutes les couches sont en cache (`CACHED`).
+- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** : après modification d'une vue, seule `COPY . .` (et les couches suivantes) est recalculée (`composer install` reste en cache) ; après modification de `composer.json`, `COPY composer.json composer.lock ./`, `RUN composer install` et `COPY . .` sont recalculées.
+- **Expérience B : taille de l'image et couche la plus lourde** : `775MB` sur le disque (`196MB` de contenu) pour `pret-materiel:latest` ; la couche la plus lourde est `366MB` (installation des paquets de base dans `php:8.3-apache`), et nos propres couches font `38MB` (`apt-get`), `3.86MB` (`composer`), `492kB` (`composer install`) et `147kB` (`COPY . .`).
 
 ---
 
