@@ -28,7 +28,19 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 Notez le résultat de `docker --version` et de `docker run hello-world`, ou le message d'erreur exact en cas d'échec.
 
 - `docker --version` : `Docker version 29.10.2, build 57d3ebd`
-- `docker run hello-world` : `permission denied while trying to connect to the docker API at npipe:////./pipe/docker_engine`
+- `docker run hello-world` : `Hello from Docker! This message shows that your installation appears to be working correctly.`
+
+### Résultats des commandes (Partie 1)
+
+| Commande | Sortie | Signification |
+|---|---|---|
+| `docker run --rm hello-world` | `Hello from Docker!` | Télécharge l'image `hello-world`, exécute le conteneur de test et le supprime (`--rm`). |
+| `docker run --rm php:8.3-cli php -v` | `PHP 8.3.38 (cli)` | Télécharge l'image `php:8.3-cli` et affiche la version de PHP dans le conteneur. |
+| `docker run --rm php:8.3-cli php -m` | Liste des modules (`PDO`, `pdo_sqlite`, `sqlite3`, `openssl`...) | Affiche les extensions PHP déjà installées dans l'image `php:8.3-cli`. |
+| `docker images` | `hello-world:latest` (25.9kB), `php:8.3-cli` (750MB) | Liste les images Docker téléchargées et stockées localement. |
+| `docker ps -a` | Liste vide | Aucun conteneur arrêté n'est conservé car `--rm` les supprime à la fin. |
+| `docker run --rm -v ${PWD}:/app -w /app composer:2 install` | `Installing flightphp/core (v3.19.6)` + `Generating autoload files` | Monte le dossier courant dans `/app` et installe les dépendances Composer sans avoir Composer installé sur l'hôte. |
+| `docker run --rm -v ${PWD}:/app -w /app php:8.3-cli php tests/modeles.php` | 10 `[OK]` | Exécute les tests des modèles dans un conteneur PHP 8.3 (sous PowerShell, il faut `${PWD}` et non `"$(pwd)"`). |
 
 ---
 
@@ -36,7 +48,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 15:33| 1 | Tester les premiers conteneurs Docker| | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -47,7 +59,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 1 : que signifie l'option `--rm` ? Que fait l'option `-v` ? Pourquoi la version de PHP du conteneur peut-elle différer de celle de votre machine sans que cela pose problème ?**
 
-> Réponse :
+> Réponse : `--rm` supprime automatiquement le conteneur dès qu'il s'arrête. `-v` monte un dossier de notre machine dans le conteneur. La version de PHP du conteneur peut être différente de celle de notre machine parce que le conteneur est isolé et embarque son propre PHP avec ses propres extensions.
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
