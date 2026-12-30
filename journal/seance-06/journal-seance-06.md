@@ -49,7 +49,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 15:33| 1 | Tester les premiers conteneurs Docker| | |
-| | 2 | | | |
+| 15:47| 2 | Écrire le `Dockerfile` et construire l'image de l'application|Je ne connaissais pas la commande `a2enconf` pour Apache.|Compris qu'elle active la conf dans `/etc/apache2/conf-available/`.|
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -63,7 +63,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
-> Réponse :
+> Réponse : On copie `composer.json` et `composer.lock` avant le reste du code pour profiter du cache Docker : tant que ces deux fichiers ne changent pas, `composer install` n'est pas ré-exécuté. À la deuxième construction sans modification, Docker réutilise le cache  et le build est quasi instantané. Apache sert `public/` et pas la racine pour empêcher l'accès direct aux fichiers sensibles (`config/`, `app/`, `data/`, `vendor/`).
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
@@ -108,13 +108,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 (`Dockerfile` et configuration Apache), niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 10 min, j'ai vu `a2enconf pret-materiel` dans l'instruction du `Dockerfile` mais je ne connaissais pas cette commande Apache
+- **Prompt envoyé** : a quoi sert la commande `a2enconf` dans un `Dockerfile` Apache ?
+- **Réponse retenue (résumé)** : `a2enconf` ("Apache 2 enable configuration") active un fichier de configuration placé dans `/etc/apache2/conf-available/` en créant un lien symbolique dans `/etc/apache2/conf-enabled/`
+- **Réponse rejetée ou modifiée, avec la raison** : rien rejeté, c'était une explication de commande
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `Dockerfile` et `docker/apache.conf`
+- **Apprentissage (une phrase, avec vos mots)** : copier `apache.conf` dans `conf-available/` ne suffit pas, il faut `a2enconf` pour qu'Apache l'active au démarrage
 
 ### Échange n° 2
 
