@@ -51,7 +51,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | 15:33| 1 | Tester les premiers conteneurs Docker| | |
 | 15:47| 2 | Écrire le `Dockerfile` et construire l'image de l'application|Je ne connaissais pas la commande `a2enconf` pour Apache.|Compris qu'elle active la conf dans `/etc/apache2/conf-available/`.|
 | 16:12| 3 | Configurer `docker-compose.yml` et les variables d'environnement| | |
-| | 4 | | | |
+| 16:33| 4 | Vérifier la persistance des données SQLite avec un volume| | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -71,7 +71,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
-> Réponse :
+> Réponse : Docker stocke le volume dans son espace interne (sous Linux dans `/var/lib/docker/volumes/...`, et sous Windows avec Docker Desktop dans la VM WSL2 `\\wsl.localhost\docker-desktop\...`). Les données qui méritent un volume sont la base SQLite (`data/pret.sqlite`) et éventuellement les logs (`data/acces.log`), car ce sont des données créées pendant l'exécution qu'on ne veut pas perdre.
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
@@ -95,7 +95,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 ## 4. Expériences A et B (parties 4 et 5)
 
-- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :
+- **Expérience A : résultat avec volume, avec `down -v`, sans volume** : Avec le volume (`donnees`), le prêt créé reste présent après `down` et `up -d`. Avec `down -v`, le volume est supprimé et `entrypoint.sh` réinitialise la base (`Base créée : 4 équipements`). Sans volume, le prêt est perdu dès qu'on fait `down` puis `up -d` car le conteneur est recréé à neuf.
 - **Expérience B : durée de la 2e construction sans modification** :
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
 - **Expérience B : taille de l'image et couche la plus lourde** :
